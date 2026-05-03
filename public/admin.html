@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — RentCloudy</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { background:#f1f5f9; }
+    .admin-shell { min-height:100vh; }
+    /* Login screen */
+    .login-screen {
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(135deg,#0f172a,#1e293b);
+    }
+    .login-box {
+      background:white; border-radius:24px; padding:2.75rem;
+      width:100%; max-width:420px; box-shadow:0 24px 64px rgba(0,0,0,0.4);
+    }
+    .login-logo { text-align:center; margin-bottom:2rem; }
+    .login-logo i { font-size:2.8rem; color:#2563eb; }
+    .login-logo h1 { font-size:1.6rem; margin:0.5rem 0 0.2rem; }
+    .login-logo p { color:#64748b; font-size:0.88rem; }
+    /* Dashboard */
+    .admin-topbar {
+      background:white; padding:0 2rem; height:64px;
+      display:flex; align-items:center; justify-content:space-between;
+      box-shadow:0 1px 0 rgba(0,0,0,0.07); position:sticky; top:0; z-index:100;
+    }
+    .admin-topbar-logo { display:flex; align-items:center; gap:10px; font-size:1.2rem; font-weight:700; color:#2563eb; }
+    .admin-body { max-width:1180px; margin:2rem auto; padding:0 1.5rem; }
+    .admin-section { display:none; }
+    /* Form panels */
+    .admin-form-panel {
+      background:white; border-radius:16px; padding:1.75rem;
+      box-shadow:0 1px 4px rgba(0,0,0,0.07); margin-bottom:1.5rem;
+      border:1px solid rgba(0,0,0,0.06);
+    }
+    .admin-form-panel h3 { font-size:1.05rem; font-weight:700; margin-bottom:1.25rem; color:#1e293b; }
+    .admin-form-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin-bottom:1rem; }
+  </style>
+</head>
+<body>
+<div class="admin-shell">
+
+  <!-- LOGIN -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-box">
+      <div class="login-logo">
+        <i class="fas fa-cloud"></i>
+        <h1>Rent<strong>Cloudy</strong></h1>
+        <p>Espace administrateur</p>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="admin-email" placeholder="admin@rentcloudy.cm" onkeydown="if(event.key==='Enter') seConnecter()"/>
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" id="admin-password" placeholder="••••••••" onkeydown="if(event.key==='Enter') seConnecter()"/>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:0.9rem;" onclick="seConnecter()">
+        <i class="fas fa-sign-in-alt"></i> Se connecter
+      </button>
+      <p id="login-erreur" style="color:#ef4444;margin-top:0.75rem;font-size:0.88rem;text-align:center;"></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" style="display:none;">
+    <div class="admin-topbar">
+      <div class="admin-topbar-logo">
+        <i class="fas fa-cloud"></i> Admin <strong style="color:#0f172a;">RentCloudy</strong>
+      </div>
+      <button class="btn btn-ghost" style="padding:0.45rem 1rem;" onclick="seDeconnecter()">
+        <i class="fas fa-sign-out-alt"></i> Déconnexion
+      </button>
+    </div>
+
+    <div class="admin-body">
+
+      <!-- STATS -->
+      <div class="stats-grid" id="stats">
+        <div class="stat-card-admin">
+          <div class="stat-icon" style="background:#eff6ff;color:#2563eb;"><i class="fas fa-calendar-check"></i></div>
+          <div><span class="stat-val" id="s-resa">—</span><span class="stat-lbl">Réservations</span></div>
+        </div>
+        <div class="stat-card-admin">
+          <div class="stat-icon" style="background:#f0fdf4;color:#10b981;"><i class="fas fa-coins"></i></div>
+          <div><span class="stat-val" id="s-revenu">—</span><span class="stat-lbl">FCFA encaissés</span></div>
+        </div>
+        <div class="stat-card-admin">
+          <div class="stat-icon" style="background:#fdf4ff;color:#a855f7;"><i class="fas fa-users"></i></div>
+          <div><span class="stat-val" id="s-clients">—</span><span class="stat-lbl">Clients inscrits</span></div>
+        </div>
+        <div class="stat-card-admin">
+          <div class="stat-icon" style="background:#fff7ed;color:#f59e0b;"><i class="fas fa-car"></i></div>
+          <div><span class="stat-val" id="s-vehicules">—</span><span class="stat-lbl">Véhicules</span></div>
+        </div>
+      </div>
+
+      <!-- ONGLETS -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="afficherSection('reservations', this)"><i class="fas fa-list"></i> Réservations</button>
+        <button class="tab-btn" onclick="afficherSection('vehicules', this)"><i class="fas fa-car"></i> Véhicules</button>
+        <button class="tab-btn" onclick="afficherSection('hotels', this)"><i class="fas fa-hotel"></i> Hôtels</button>
+        <button class="tab-btn" onclick="afficherSection('clients', this); chargerClients()"><i class="fas fa-users"></i> Clients</button>
+      </div>
+
+      <!-- RÉSERVATIONS -->
+      <div id="section-reservations" class="admin-section" style="display:block;">
+        <div id="tableau-reservations">Chargement...</div>
+      </div>
+
+      <!-- VÉHICULES -->
+      <div id="section-vehicules" class="admin-section">
+        <div class="admin-form-panel">
+          <h3><i class="fas fa-plus" style="color:#2563eb;"></i> Ajouter un véhicule</h3>
+          <div class="admin-form-row">
+            <div class="form-group" style="margin:0;"><label>Nom</label><input type="text" id="v-nom" placeholder="Toyota Corolla"/></div>
+            <div class="form-group" style="margin:0;"><label>Type</label><input type="text" id="v-type" placeholder="Berline, SUV..."/></div>
+            <div class="form-group" style="margin:0;"><label>Prix/jour (FCFA)</label><input type="number" id="v-prix" placeholder="25000"/></div>
+            <div class="form-group" style="margin:0;"><label>Places</label><input type="number" id="v-places" placeholder="5"/></div>
+          </div>
+          <button class="btn btn-primary" onclick="ajouterVehicule()"><i class="fas fa-plus"></i> Ajouter</button>
+          <p id="v-msg" style="margin-top:0.5rem;font-size:0.88rem;"></p>
+        </div>
+        <div id="liste-vehicules">Chargement...</div>
+      </div>
+
+      <!-- HÔTELS -->
+      <div id="section-hotels" class="admin-section">
+        <div class="admin-form-panel">
+          <h3><i class="fas fa-plus" style="color:#2563eb;"></i> Ajouter un hôtel</h3>
+          <div class="admin-form-row">
+            <div class="form-group" style="margin:0;"><label>Nom</label><input type="text" id="h-nom" placeholder="Hilton Yaoundé"/></div>
+            <div class="form-group" style="margin:0;"><label>Ville</label><input type="text" id="h-ville" placeholder="Yaoundé"/></div>
+            <div class="form-group" style="margin:0;"><label>Prix/nuit (FCFA)</label><input type="number" id="h-prix" placeholder="80000"/></div>
+            <div class="form-group" style="margin:0;"><label>Étoiles (1-5)</label><input type="number" id="h-etoiles" min="1" max="5" placeholder="4"/></div>
+          </div>
+          <button class="btn btn-primary" onclick="ajouterHotel()"><i class="fas fa-plus"></i> Ajouter</button>
+          <p id="h-msg" style="margin-top:0.5rem;font-size:0.88rem;"></p>
+        </div>
+        <div id="liste-hotels">Chargement...</div>
+      </div>
+
+      <!-- CLIENTS -->
+      <div id="section-clients" class="admin-section">
+        <div class="admin-form-panel" style="padding:1rem 1.5rem;margin-bottom:1rem;">
+          <p style="font-size:0.88rem;color:#64748b;">
+            <i class="fas fa-info-circle" style="color:#2563eb;"></i>
+            Utilisez <strong>Réinitialiser mdp</strong> pour aider un client qui a oublié son mot de passe.
+          </p>
+        </div>
+        <div id="liste-clients">Chargement...</div>
+      </div>
+
+    </div><!-- /admin-body -->
+  </div><!-- /dashboard -->
+
+</div>
+<script src="js/admin.js"></script>
+</body>
+</html>

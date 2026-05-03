@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RentCloudy — Location de véhicules & hôtels au Cameroun</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <i class="fas fa-cloud"></i>
+      <span>Rent<strong>Cloudy</strong></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="vehicules.html">Véhicules</a></li>
+      <li><a href="hotels.html">Hôtels</a></li>
+      <ul id="nav-auth"></ul>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><i class="fas fa-map-marker-alt"></i> Cameroun · Yaoundé · Douala</div>
+      <h1>Voyagez en toute <span class="highlight">liberté</span></h1>
+      <p>Réservez un véhicule premium ou un hôtel de standing en quelques clics. Paiement Mobile Money ou carte bancaire.</p>
+      <div class="hero-buttons">
+        <a href="vehicules.html" class="btn btn-primary"><i class="fas fa-car"></i> Louer un véhicule</a>
+        <a href="hotels.html" class="btn btn-secondary"><i class="fas fa-hotel"></i> Réserver un hôtel</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="images/landcruiser.jpg" alt="Toyota Land Cruiser" onerror="this.style.display='none'"/>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat-card">
+      <i class="fas fa-car"></i>
+      <div><h3>10+</h3><p>Véhicules disponibles</p></div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-hotel"></i>
+      <div><h3>8+</h3><p>Hôtels partenaires</p></div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-mobile-alt"></i>
+      <div><h3>2</h3><p>Modes de paiement</p></div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-star"></i>
+      <div><h3>100%</h3><p>Clients satisfaits</p></div>
+    </div>
+  </section>
+
+  <!-- CAROUSEL -->
+  <section class="carousel-section">
+    <div class="section-tag">✨ Meilleures offres</div>
+    <h2 class="section-title">Véhicules & Hôtels sélectionnés</h2>
+    <p class="section-sub">Des options premium pour tous vos déplacements et séjours au Cameroun</p>
+
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="carousel-track">
+
+        <div class="carousel-slide">
+          <img src="images/mercedes.jpg" alt="Mercedes" onerror="this.src='images/landcruiser.jpg'"/>
+          <div class="carousel-caption">
+            <span class="badge">🚗 Véhicule</span>
+            <h3>Mercedes Classe E</h3>
+            <p>Élégance et confort pour vos déplacements professionnels</p>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="images/hilton.jpg" alt="Hilton Yaoundé" onerror="this.src='images/montfebe.jpg'"/>
+          <div class="carousel-caption">
+            <span class="badge">🏨 Hôtel</span>
+            <h3>Hilton Yaoundé</h3>
+            <p>5 étoiles au cœur de la capitale — vue panoramique garantie</p>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="images/landcruiser.jpg" alt="Land Cruiser"/>
+          <div class="carousel-caption">
+            <span class="badge">🚗 Véhicule</span>
+            <h3>Toyota Land Cruiser</h3>
+            <p>Le 4×4 idéal pour explorer toutes les routes du Cameroun</p>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="images/montfebe.jpg" alt="Mont Fébé" onerror="this.src='images/hilton.jpg'"/>
+          <div class="carousel-caption">
+            <span class="badge">🏨 Hôtel</span>
+            <h3>Hôtel Mont Fébé</h3>
+            <p>Cadre verdoyant sur les hauteurs de Yaoundé</p>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="images/corolla.jpg" alt="Corolla" onerror="this.src='images/minibus.jpg'"/>
+          <div class="carousel-caption">
+            <span class="badge">🚗 Véhicule</span>
+            <h3>Toyota Corolla</h3>
+            <p>Fiabilité et économie pour vos trajets quotidiens</p>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="images/akwa.jpg" alt="Akwa Palace" onerror="this.src='images/hilton.jpg'"/>
+          <div class="carousel-caption">
+            <span class="badge">🏨 Hôtel</span>
+            <h3>Akwa Palace — Douala</h3>
+            <p>Le luxe au bord du Wouri dans la capitale économique</p>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="images/falaise.jpg" alt="Falaise" onerror="this.src='images/montfebe.jpg'"/>
+          <div class="carousel-caption">
+            <span class="badge">🏨 Hôtel</span>
+            <h3>Hôtel de la Falaise</h3>
+            <p>Un havre de paix à Yaoundé avec vue sur la ville</p>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="images/minibus.jpg" alt="Minibus" onerror="this.src='images/landcruiser.jpg'"/>
+          <div class="carousel-caption">
+            <span class="badge">🚗 Véhicule</span>
+            <h3>Minibus Toyota HiAce</h3>
+            <p>Idéal pour les groupes et transferts aéroport</p>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="carousel-btn prev" onclick="carousel(-1)"><i class="fas fa-chevron-left"></i></button>
+      <button class="carousel-btn next" onclick="carousel(1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <div class="carousel-dots" id="carousel-dots"></div>
+  </section>
+
+  <!-- WHY US -->
+  <section style="padding:5rem 5%;background:#fff;">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-tag">Pourquoi nous choisir</div>
+      <h2 class="section-title">Simple, rapide, sécurisé</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;max-width:1000px;margin:0 auto;">
+      <div style="text-align:center;padding:2rem;">
+        <div style="width:60px;height:60px;background:#eff6ff;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.6rem;color:#2563eb;">
+          <i class="fas fa-mobile-alt"></i></div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Mobile Money</h3>
+        <p style="font-size:0.88rem;color:#64748b;">Payez en toute simplicité avec MTN MoMo ou Orange Money</p>
+      </div>
+      <div style="text-align:center;padding:2rem;">
+        <div style="width:60px;height:60px;background:#f0fdf4;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.6rem;color:#10b981;">
+          <i class="fas fa-shield-alt"></i></div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Paiement sécurisé</h3>
+        <p style="font-size:0.88rem;color:#64748b;">Transactions protégées par Campay & Stripe</p>
+      </div>
+      <div style="text-align:center;padding:2rem;">
+        <div style="width:60px;height:60px;background:#fff7ed;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.6rem;color:#f59e0b;">
+          <i class="fas fa-bolt"></i></div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Réservation instantanée</h3>
+        <p style="font-size:0.88rem;color:#64748b;">Confirmation immédiate, aucune attente</p>
+      </div>
+      <div style="text-align:center;padding:2rem;">
+        <div style="width:60px;height:60px;background:#fdf4ff;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.6rem;color:#a855f7;">
+          <i class="fas fa-history"></i></div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Historique complet</h3>
+        <p style="font-size:0.88rem;color:#64748b;">Retrouvez toutes vos réservations dans votre espace</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 <strong>RentCloudy</strong> — Location de véhicules & hôtels au Cameroun · Paiements via <a href="#">Campay</a> & <a href="#">Stripe</a></p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // ── CAROUSEL ──────────────────────────────────
+    let cur = 0
+    const slides = document.querySelectorAll('.carousel-slide')
+    const track  = document.getElementById('carousel-track')
+    const dotsEl = document.getElementById('carousel-dots')
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('button')
+      d.className = 'dot' + (i === 0 ? ' active' : '')
+      d.onclick = () => goTo(i)
+      dotsEl.appendChild(d)
+    })
+
+    function goTo(n) {
+      cur = (n + slides.length) % slides.length
+      track.style.transform = `translateX(-${cur * 100}%)`
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur))
+    }
+    function carousel(dir) { goTo(cur + dir) }
+
+    let ap = setInterval(() => carousel(1), 4500)
+    document.querySelector('.carousel-wrapper').addEventListener('mouseenter', () => clearInterval(ap))
+    document.querySelector('.carousel-wrapper').addEventListener('mouseleave', () => { ap = setInterval(() => carousel(1), 4500) })
+
+    let ts = 0
+    track.addEventListener('touchstart', e => { ts = e.touches[0].clientX })
+    track.addEventListener('touchend',   e => { if (Math.abs(ts - e.changedTouches[0].clientX) > 50) carousel(ts > e.changedTouches[0].clientX ? 1 : -1) })
+  </script>
+</body>
+</html>

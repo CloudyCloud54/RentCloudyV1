@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mon espace — RentCloudy</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo"><i class="fas fa-cloud"></i><span>Rent<strong>Cloudy</strong></span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="vehicules.html">Véhicules</a></li>
+      <li><a href="hotels.html">Hôtels</a></li>
+      <ul id="nav-auth"></ul>
+    </ul>
+  </nav>
+
+  <div class="page-header" style="padding:3rem 5% 1.5rem;">
+    <h1>Mon espace</h1>
+    <p>Bienvenue <strong id="header-nom"></strong> 👋</p>
+  </div>
+
+  <div class="dash-layout">
+
+    <!-- Sidebar -->
+    <aside class="dash-sidebar">
+      <div style="text-align:center;margin-bottom:1.25rem;position:relative;display:inline-block;left:50%;transform:translateX(-50%);">
+        <div class="dash-avatar" id="avatar-el"></div>
+        <img id="photo-preview" src="" alt="Photo"
+             style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #2563eb;display:none;position:absolute;top:0;left:0;"/>
+        <label for="input-photo" style="position:absolute;bottom:0;right:-4px;background:#2563eb;color:white;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.72rem;box-shadow:0 2px 8px rgba(37,99,235,0.35);">
+          <i class="fas fa-camera"></i>
+        </label>
+        <input type="file" id="input-photo" accept="image/*" style="display:none" onchange="uploadPhoto(this)"/>
+      </div>
+      <div class="dash-nom" id="sidebar-nom"></div>
+      <div class="dash-email" id="sidebar-email"></div>
+      <ul class="dash-nav">
+        <li><a href="#" class="active" id="nav-accueil" onclick="return showSection('accueil',this)"><i class="fas fa-home"></i> Tableau de bord</a></li>
+        <li><a href="#" id="nav-resas" onclick="return showSection('reservations',this)"><i class="fas fa-calendar-check"></i> Mes réservations</a></li>
+        <li><a href="#" id="nav-profil" onclick="return showSection('profil',this)"><i class="fas fa-user-edit"></i> Mon profil</a></li>
+        <li style="margin-top:0.5rem;"><a href="vehicules.html"><i class="fas fa-car"></i> Louer un véhicule</a></li>
+        <li><a href="hotels.html"><i class="fas fa-hotel"></i> Réserver un hôtel</a></li>
+      </ul>
+      <div class="dash-deconnexion">
+        <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="seDeconnecterClient()">
+          <i class="fas fa-sign-out-alt"></i> Déconnexion
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="dash-main">
+
+      <!-- Tableau de bord -->
+      <div class="dash-section active" id="section-accueil">
+        <h2>Tableau de bord</h2>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="val" id="st-total">—</div><div class="lbl">Réservations</div></div>
+          <div class="mini-stat"><div class="val" id="st-v">—</div><div class="lbl">Véhicules loués</div></div>
+          <div class="mini-stat"><div class="val" id="st-h">—</div><div class="lbl">Hôtels réservés</div></div>
+          <div class="mini-stat"><div class="val" id="st-dep">—</div><div class="lbl">FCFA dépensés</div></div>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:#334155;">Dernières réservations</h3>
+        <div id="dernieres-resas"></div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+          <a href="vehicules.html" class="btn btn-primary"><i class="fas fa-car"></i> Louer un véhicule</a>
+          <a href="hotels.html" class="btn btn-secondary"><i class="fas fa-hotel"></i> Réserver un hôtel</a>
+        </div>
+      </div>
+
+      <!-- Réservations -->
+      <div class="dash-section" id="section-reservations">
+        <h2><i class="fas fa-calendar-check" style="color:#2563eb;margin-right:0.5rem;"></i>Mes réservations</h2>
+        <div id="toutes-resas"></div>
+      </div>
+
+      <!-- Profil -->
+      <div class="dash-section" id="section-profil">
+        <h2><i class="fas fa-user-edit" style="color:#2563eb;margin-right:0.5rem;"></i>Mon profil</h2>
+
+        <!-- Upload photo -->
+        <div style="background:#f8fafc;border-radius:14px;padding:1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.25rem;border:1px solid #e2e8f0;">
+          <div style="position:relative;flex-shrink:0;">
+            <div id="profil-avatar-big" class="dash-avatar" style="width:70px;height:70px;font-size:1.8rem;margin:0;"></div>
+            <img id="profil-photo-big" src="" style="width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #2563eb;display:none;position:absolute;top:0;left:0;"/>
+          </div>
+          <div style="flex:1;">
+            <p style="font-weight:600;font-size:0.95rem;color:#1e293b;margin-bottom:0.25rem;">Photo de profil</p>
+            <p style="font-size:0.82rem;color:#64748b;" id="photo-msg">JPG, PNG ou WEBP — max 3 MB</p>
+            <label for="input-photo2" class="btn btn-ghost" style="margin-top:0.5rem;cursor:pointer;padding:0.4rem 1rem;font-size:0.82rem;display:inline-flex;">
+              <i class="fas fa-camera"></i> Changer la photo
+            </label>
+            <input type="file" id="input-photo2" accept="image/*" style="display:none" onchange="uploadPhoto(this)"/>
+          </div>
+        </div>
+
+        <div class="profil-grid">
+          <div class="form-group"><label>Nom complet</label><input type="text" id="profil-nom"/></div>
+          <div class="form-group"><label>Email <small style="color:#94a3b8;">(non modifiable)</small></label>
+            <input type="email" id="profil-email" disabled style="background:#f8fafc;color:#94a3b8;"/></div>
+          <div class="form-group"><label>Téléphone</label><input type="tel" id="profil-tel" placeholder="+237 6XX XXX XXX"/></div>
+          <div class="form-group"><label>Nouveau mot de passe <small style="color:#94a3b8;">(vide = inchangé)</small></label>
+            <input type="password" id="profil-pwd" placeholder="••••••••"/></div>
+        </div>
+        <button class="btn btn-primary" onclick="sauvegarderProfil()"><i class="fas fa-save"></i> Enregistrer</button>
+        <p id="profil-msg" style="margin-top:0.75rem;font-size:0.9rem;"></p>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer"><p>© 2026 <strong>RentCloudy</strong></p></footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    if (!isConnecte()) window.location.href = 'connexion.html'
+
+    const token = getClientToken()
+    const nom   = getClientNom()
+    const email = localStorage.getItem('clientEmail') || ''
+
+    document.getElementById('header-nom').textContent = nom
+    document.getElementById('sidebar-nom').textContent = nom
+    document.getElementById('sidebar-email').textContent = email
+    const initiale = nom ? nom[0].toUpperCase() : '?'
+    document.getElementById('avatar-el').textContent = initiale
+    document.getElementById('profil-avatar-big').textContent = initiale
+
+    function showSection(name, el) {
+      document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'))
+      document.querySelectorAll('.dash-nav a').forEach(a => a.classList.remove('active'))
+      document.getElementById(`section-${name}`).classList.add('active')
+      el.classList.add('active')
+      if (name === 'reservations') chargerToutesResas()
+      if (name === 'profil') chargerProfil()
+      return false
+    }
+
+    function carteResa(r) {
+      return `<div class="resa-card">
+        <div class="resa-icon ${r.type}"><i class="fas fa-${r.type === 'vehicule' ? 'car' : 'hotel'}"></i></div>
+        <div class="resa-info">
+          <span class="badge-resa badge-${r.type}">${r.type === 'vehicule' ? '🚗 Véhicule' : '🏨 Hôtel'}</span>
+          <h4>${r.nom_item || '—'}</h4>
+          <div class="dates"><i class="fas fa-calendar" style="color:#2563eb;"></i> ${r.date_debut} → ${r.date_fin}</div>
+        </div>
+        <div class="resa-prix">${r.prix_total.toLocaleString()} FCFA</div>
+      </div>`
+    }
+
+    async function chargerDashboard() {
+      const res   = await fetch('/client/mes-reservations', { headers:{ Authorization: token } })
+      const resas = await res.json()
+      if (!Array.isArray(resas)) return
+
+      document.getElementById('st-total').textContent = resas.length
+      document.getElementById('st-v').textContent     = resas.filter(r => r.type === 'vehicule').length
+      document.getElementById('st-h').textContent     = resas.filter(r => r.type === 'hotel').length
+      document.getElementById('st-dep').textContent   = resas.reduce((s,r) => s + r.prix_total, 0).toLocaleString()
+
+      const c = document.getElementById('dernieres-resas')
+      c.innerHTML = resas.length === 0
+        ? `<div style="text-align:center;padding:2rem;color:#94a3b8;"><i class="fas fa-calendar-times" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>Aucune réservation pour l'instant.</div>`
+        : resas.slice(0, 3).map(carteResa).join('')
+    }
+
+    async function chargerToutesResas() {
+      const res   = await fetch('/client/mes-reservations', { headers:{ Authorization: token } })
+      const resas = await res.json()
+      const c     = document.getElementById('toutes-resas')
+      c.innerHTML = !Array.isArray(resas) || !resas.length
+        ? `<div style="text-align:center;padding:2rem;color:#94a3b8;"><i class="fas fa-inbox" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>Aucune réservation.</div>`
+        : resas.map(carteResa).join('')
+    }
+
+    async function chargerProfil() {
+      const res  = await fetch('/client/profil', { headers:{ Authorization: token } })
+      const data = await res.json()
+      document.getElementById('profil-nom').value   = data.nom || ''
+      document.getElementById('profil-email').value = data.email || ''
+      document.getElementById('profil-tel').value   = data.telephone || ''
+      if (data.photo_profil) afficherPhoto(data.photo_profil)
+    }
+
+    function afficherPhoto(url) {
+      const fullUrl = '/' + url
+      ;['photo-preview','profil-photo-big'].forEach(id => {
+        const img = document.getElementById(id)
+        img.src = fullUrl; img.style.display = 'block'
+      })
+      document.getElementById('avatar-el').style.display        = 'none'
+      document.getElementById('profil-avatar-big').style.display = 'none'
+      // Sidebar avatar
+      const sideAvatar = document.getElementById('avatar-el')
+      sideAvatar.innerHTML = `<img src="${fullUrl}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"/>`
+    }
+
+    async function uploadPhoto(input) {
+      const file = input.files[0]
+      if (!file) return
+      const msg = document.getElementById('photo-msg')
+      msg.textContent = '⏳ Upload en cours...'
+
+      const reader = new FileReader()
+      reader.onload = e => {
+        document.getElementById('photo-preview').src       = e.target.result
+        document.getElementById('photo-preview').style.display = 'block'
+        document.getElementById('profil-photo-big').src       = e.target.result
+        document.getElementById('profil-photo-big').style.display = 'block'
+        document.getElementById('avatar-el').style.display        = 'none'
+        document.getElementById('profil-avatar-big').style.display = 'none'
+      }
+      reader.readAsDataURL(file)
+
+      const formData = new FormData()
+      formData.append('photo', file)
+      const res  = await fetch('/client/upload-photo', { method:'POST', headers:{ Authorization: token }, body: formData })
+      const data = await res.json()
+
+      if (data.photo_profil) {
+        msg.textContent = '✅ Photo mise à jour !'; msg.style.color = '#10b981'
+        afficherPhoto(data.photo_profil)
+      } else {
+        msg.textContent = '❌ ' + (data.erreur || 'Erreur'); msg.style.color = '#ef4444'
+      }
+    }
+
+    async function sauvegarderProfil() {
+      const res  = await fetch('/client/profil', {
+        method:'PUT',
+        headers:{ 'Content-Type':'application/json', Authorization: token },
+        body: JSON.stringify({
+          nom:       document.getElementById('profil-nom').value,
+          telephone: document.getElementById('profil-tel').value,
+          password:  document.getElementById('profil-pwd').value || undefined
+        })
+      })
+      const data = await res.json()
+      const msg  = document.getElementById('profil-msg')
+      msg.textContent = data.message || data.erreur
+      msg.style.color = data.message ? '#10b981' : '#ef4444'
+      if (data.message) {
+        const newNom = document.getElementById('profil-nom').value
+        localStorage.setItem('clientNom', newNom)
+        document.getElementById('sidebar-nom').textContent = newNom
+        document.getElementById('header-nom').textContent  = newNom
+      }
+    }
+
+    chargerDashboard()
+  </script>
+</body>
+</html>
